@@ -4,7 +4,7 @@ Status key: ✅ done · 🟡 in progress · ⛔ blocked · ⬜ not started
 
 | Phase | Scope | Status | Blocker / next step |
 |---|---|---|---|
-| 1 Audit & research | Repo audit, 9 docs + research report | 🟡 this commit | Review by founder |
+| 1 Audit & research | Repo audit, docs, research report, app scaffold, migration 001 | ✅ | Founder review |
 | 0 (new) Unblockers | DLS email, static IP, Bazaraki ToS read, Apify test approval | ⛔ founder | See research report "Decisions requested" |
 | 2 DLS connectivity | Connector with auth, pagination, rate limit, attribution, logging; Paphos sample | ⛔ | DLS authorisation + registered IP |
 | 3 Valuation engine | GV import, lineage matching, change stats | ⛔ | DLS machine access + licence wording |
