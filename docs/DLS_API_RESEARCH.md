@@ -44,6 +44,10 @@ Implications: `PARCEL_NBR` as smallint implies fractional/old-new parcel numbers
 - Methodology PDFs for 2018 and 2021 exist on the portal [Certain from search results]; unread. Read them before designing comparability.
 - 2021 round covered ~1,660,048 properties [Likely, Cyprus Mail].
 
+## 5b. Update 2026-12-12 (later)
+- The founder says they have previously retrieved General Valuation values through a DLS API. That is not reflected in the public catalogue services checked above, so the values likely live in a service outside the public catalogue (the `National` folder listing is 403). **Action:** record the exact service/layer/field names the founder used, and make sure the DLS authorisation names that service explicitly.
+- The DLS e-services app contains a **"Comparative Sales" application** (`ComparativeSalesCtrl`, with fields for sales year/month range and data-export dates) [Certain that the code exists; terms, eligibility and fees unread]. This may be a formal, legitimate channel to **transaction comparables**, which is the biggest data gap. Ask DLS about eligibility, cost and reuse terms (add as Q9).
+
 ## 6. Questions to send DLS (draft email, send under your name)
 1. Is the General Valuation (land value, property value, valuation characteristics) for 2013/2018/2021 (and 2026 when available) accessible programmatically? Via which service/layer? Is a bulk download available?
 2. Are valuation datasets covered by the same CC BY 4.0 reuse permission you confirmed? May we display GV values inside a commercial investment-analysis product, given the statement that GV cannot be used for investment purposes? Please state any required wording/disclaimer.
@@ -53,6 +57,8 @@ Implications: `PARCEL_NBR` as smallint implies fractional/old-new parcel numbers
 6. Can anonymised sales data (price, date, parcel/unit type, no personal data) be licensed? Under what conditions?
 7. Rate limits (requests/min, per-IP), preferred harvesting window, and caching/storage conditions. We'll supply the static IP.
 8. Is unit-level (apartment/horizontal property) data available, or only parcel-level?
+9. The e-services "Comparative Sales" application: who may apply, what does it return (price, date, parcel, property type?), what does it cost, and may the results be stored and used to train statistical models for a commercial product?
+10. May GV values be used solely as internal training data/features for statistical models, without being displayed?
 
 ## 7. Engineering rules for the connector (Phase 2)
 Authenticate per DLS instructions; env-var credentials; token bucket rate limiter with adaptive back-off on 429/5xx; resumable pagination by `OBJECTID`/envelope tiles (≤1000/page); store `retrieved_at`, `source`, `licence_id`, request hash in `data_import_logs`; store raw JSON before transforming; attribution string attached to every derived UI/API/PDF output; run only from the registered IP.
